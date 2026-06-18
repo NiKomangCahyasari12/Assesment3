@@ -38,4 +38,8 @@ object KulinerApi {
     val service: KulinerApiService by lazy {
         retrofit.create(KulinerApiService::class.java)
     }
+
+    fun getKulinerUrl(imageId: String): String {
+        return "https://vskutsrdarykwnopmgqr.supabase.co/storage/v1/object/public/kuliner/$imageId"
+    }
 }

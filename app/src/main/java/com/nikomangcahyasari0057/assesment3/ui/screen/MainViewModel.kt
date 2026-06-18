@@ -1,13 +1,20 @@
 package com.nikomangcahyasari0057.assesment3.ui.screen
 
 import android.util.Log
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nikomangcahyasari0057.assesment3.model.Kuliner
 import com.nikomangcahyasari0057.assesment3.network.KulinerApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MainViewModel : ViewModel() {
+
+    var data = mutableStateOf(
+        emptyList<Kuliner>()
+    )
+        private set
 
     init {
         retrieveData()
@@ -18,13 +25,8 @@ class MainViewModel : ViewModel() {
 
             try {
 
-                val result =
+                data.value =
                     KulinerApi.service.getKuliner()
-
-                Log.d(
-                    "MainViewModel",
-                    "Success: $result"
-                )
 
             } catch (e: Exception) {
 
