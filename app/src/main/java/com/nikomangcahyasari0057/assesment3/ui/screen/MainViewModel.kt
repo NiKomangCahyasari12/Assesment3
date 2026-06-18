@@ -26,7 +26,7 @@ class MainViewModel : ViewModel() {
     init {
         retrieveData()
     }
-    private fun retrieveData() {
+    fun retrieveData() {
 
         viewModelScope.launch(Dispatchers.IO) {
 
@@ -41,7 +41,7 @@ class MainViewModel : ViewModel() {
                     ApiStatus.SUCCESS
 
             } catch (e: Exception) {
-
+                status.value = ApiStatus.FAILED
                 Log.e(
                     "MainViewModel",
                     "Failure",

@@ -3,8 +3,10 @@ package com.nikomangcahyasari0057.assesment3.ui.screen
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +20,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -96,6 +99,38 @@ fun ScreenContent(modifier: Modifier = Modifier) {
 
                     ListItem(
                         kuliner = it
+                    )
+                }
+            }
+        }
+
+        ApiStatus.FAILED -> {
+
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+
+                Text(
+                    text = stringResource(R.string.error)
+                )
+
+                Button(
+                    onClick = {
+                        viewModel.retrieveData()
+                    },
+                    modifier = Modifier.padding(top = 16.dp),
+                    contentPadding = PaddingValues(
+                        horizontal = 32.dp,
+                        vertical = 16.dp
+                    )
+                ) {
+
+                    Text(
+                        text = stringResource(
+                            R.string.try_again
+                        )
                     )
                 }
             }

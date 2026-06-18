@@ -43,4 +43,4 @@ object KulinerApi {
         return "https://vskutsrdarykwnopmgqr.supabase.co/storage/v1/object/public/kuliner/$imageId"
     }
 }
-enum class ApiStatus { LOADING, SUCCESS }
+enum class ApiStatus { LOADING, SUCCESS, FAILED }
