@@ -1,8 +1,11 @@
 package com.nikomangcahyasari0057.assesment3.network
 
+import com.nikomangcahyasari0057.assesment3.model.Kuliner
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
-import retrofit2.converter.scalars.ScalarsConverterFactory
+import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.GET
 
 private const val BASE_URL =
@@ -12,10 +15,14 @@ private val client = OkHttpClient.Builder()
     .addInterceptor(AuthInterceptor())
     .build()
 
+private val moshi = Moshi.Builder()
+    .add(KotlinJsonAdapterFactory())
+    .build()
+
 private val retrofit = Retrofit.Builder()
     .client(client)
     .addConverterFactory(
-        ScalarsConverterFactory.create()
+        MoshiConverterFactory.create(moshi)
     )
     .baseUrl(BASE_URL)
     .build()
@@ -23,7 +30,7 @@ private val retrofit = Retrofit.Builder()
 interface KulinerApiService {
 
     @GET("kuliner?select=*")
-    suspend fun getKuliner(): String
+    suspend fun getKuliner(): List<Kuliner>
 }
 
 object KulinerApi {
