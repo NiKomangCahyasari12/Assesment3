@@ -110,6 +110,7 @@ fun ListItem(kuliner: Kuliner) {
             contentDescription = stringResource(R.string.gambar, kuliner.nama_makanan),
             contentScale = ContentScale.Crop,
             placeholder = painterResource(id = R.drawable.loading_img),
+            error = painterResource(id = R.drawable.broken_img),
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
