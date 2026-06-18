@@ -90,6 +90,8 @@ fun MainScreen() {
     val user by dataStore.userFlow.collectAsState(User())
 
     var showDialog by remember { mutableStateOf(false) }
+    var showKulinerDialog by remember { mutableStateOf(false) }
+
     var bitmap: Bitmap? by remember {
         mutableStateOf(null)
     }
@@ -103,6 +105,10 @@ fun MainScreen() {
                 context.contentResolver,
                 it
             )
+
+            if (bitmap != null) {
+                showKulinerDialog = true
+            }
         }
 
     Scaffold(
@@ -166,6 +172,15 @@ fun MainScreen() {
                 onDismissRequest = { showDialog = false }) {
                 CoroutineScope(Dispatchers.IO).launch { signOut(context, dataStore) }
                 showDialog = false
+            }
+        }
+
+        if (showKulinerDialog) {
+            KulinerDialog(
+                bitmap = bitmap,
+                onDismissRequest = { showKulinerDialog = false }) { namaMakanan, asalDaerah ->
+                Log.d("TAMBAH", "$namaMakanan dari $asalDaerah ditambahkan")
+                showKulinerDialog = false
             }
         }
     }
