@@ -18,7 +18,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +39,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.nikomangcahyasari0057.assesment3.R
 import com.nikomangcahyasari0057.assesment3.model.Kuliner
+import com.nikomangcahyasari0057.assesment3.network.ApiStatus
 import com.nikomangcahyasari0057.assesment3.network.KulinerApi
 import com.nikomangcahyasari0057.assesment3.ui.theme.Assesment3Theme
 
@@ -62,22 +65,40 @@ fun MainScreen() {
 
 @Composable
 fun ScreenContent(modifier: Modifier = Modifier) {
+
     val viewModel: MainViewModel = viewModel()
 
     val data by viewModel.data
+    val status by viewModel.status.collectAsState()
 
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        modifier = modifier
-            .fillMaxSize()
-            .padding(4.dp)
-    ) {
+    when (status) {
 
-        items(data) {
+        ApiStatus.LOADING -> {
 
-            ListItem(
-                kuliner = it
-            )
+            Box(
+                modifier = modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+
+                CircularProgressIndicator()
+            }
+        }
+
+        ApiStatus.SUCCESS -> {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                modifier = modifier
+                    .fillMaxSize()
+                    .padding(4.dp)
+            ) {
+
+                items(data) {
+
+                    ListItem(
+                        kuliner = it
+                    )
+                }
+            }
         }
     }
 }
