@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -167,7 +168,7 @@ fun MainScreen() {
             }
         }
     ) { innerPadding ->
-        ScreenContent(viewModel = viewModel, modifier = Modifier.padding(innerPadding))
+        ScreenContent(viewModel = viewModel, userId = user.email, modifier = Modifier.padding(innerPadding))
 
         if (showDialog) {
             ProfilDialog(
@@ -184,6 +185,7 @@ fun MainScreen() {
                 onDismissRequest = { showKulinerDialog = false }) { namaMakanan, asalDaerah ->
                 bitmap?.let {
                     viewModel.saveData(
+                        userId = user.email,
                         nama = namaMakanan,
                         daerah = asalDaerah,
                         bitmap = it,
@@ -197,10 +199,14 @@ fun MainScreen() {
 }
 
 @Composable
-fun ScreenContent(viewModel: MainViewModel, modifier: Modifier = Modifier) {
+fun ScreenContent(viewModel: MainViewModel, userId: String, modifier: Modifier = Modifier) {
 
     val data by viewModel.data
     val status by viewModel.status.collectAsState()
+
+    LaunchedEffect(userId) {
+        viewModel.retrieveData(userId)
+    }
 
     when (status) {
 
@@ -250,7 +256,7 @@ fun ScreenContent(viewModel: MainViewModel, modifier: Modifier = Modifier) {
 
                 Button(
                     onClick = {
-                        viewModel.retrieveData()
+                        viewModel.retrieveData(userId)
                     },
                     modifier = Modifier.padding(top = 16.dp),
                     contentPadding = PaddingValues(

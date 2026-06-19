@@ -15,6 +15,7 @@ import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Part
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 private const val BASE_URL =
     "https://vskutsrdarykwnopmgqr.supabase.co/rest/v1/"
@@ -38,7 +39,9 @@ private val retrofit = Retrofit.Builder()
 interface KulinerApiService {
 
     @GET("kuliner?select=*")
-    suspend fun getKuliner(): List<Kuliner>
+    suspend fun getKuliner(
+        @Query("user_email") userEmail: String
+    ): List<Kuliner>
 
     @Headers("Prefer:return=representation")
     @POST("kuliner")

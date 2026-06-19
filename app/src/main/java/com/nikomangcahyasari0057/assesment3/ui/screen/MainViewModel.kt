@@ -31,10 +31,7 @@ class MainViewModel : ViewModel() {
     var errorMessage = mutableStateOf<String?>(null)
         private set
 
-    init {
-        retrieveData()
-    }
-    fun retrieveData() {
+    fun retrieveData(userId: String) {
 
         viewModelScope.launch(Dispatchers.IO) {
 
@@ -43,7 +40,9 @@ class MainViewModel : ViewModel() {
             try {
 
                 data.value =
-                    KulinerApi.service.getKuliner()
+                    KulinerApi.service.getKuliner(
+                        "eq.$userId"
+                    )
 
                 status.value =
                     ApiStatus.SUCCESS
@@ -84,6 +83,7 @@ class MainViewModel : ViewModel() {
     }
 
     fun saveData(
+        userId: String,
         nama: String,
         daerah: String,
         bitmap: Bitmap,
@@ -115,6 +115,8 @@ class MainViewModel : ViewModel() {
                 KulinerApi.service.postKuliner(
                     kuliner
                 )
+
+                retrieveData(userId)
 
             } catch (e: Exception) {
 
