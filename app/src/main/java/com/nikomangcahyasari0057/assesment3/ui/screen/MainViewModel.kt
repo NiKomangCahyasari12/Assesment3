@@ -41,7 +41,7 @@ class MainViewModel : ViewModel() {
 
                 data.value =
                     KulinerApi.service.getKuliner(
-                        "eq.$userId"
+                        "(user_email.eq.public,user_email.eq.$userId)"
                     )
 
                 status.value =

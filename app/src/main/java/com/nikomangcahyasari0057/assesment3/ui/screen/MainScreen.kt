@@ -450,26 +450,29 @@ fun ListItem(kuliner: Kuliner, onDelete: (Kuliner) -> Unit, onEdit: (Kuliner) ->
             )
         }
 
-        IconButton(
-            onClick = { onDelete(kuliner) },
-            modifier = Modifier.align(Alignment.TopEnd)
-        ) {
-            Icon(
-                imageVector = Icons.Default.Delete,
-                contentDescription = "Hapus",
-                tint = Color.White
-            )
-        }
+        if (kuliner.user_email != "public") {
 
-        IconButton(
-            onClick = { onEdit(kuliner) },
-            modifier = Modifier.align(Alignment.BottomEnd)
-        ) {
-            Icon(
-                imageVector = Icons.Default.Edit,
-                contentDescription = "Edit",
-                tint = Color.White
-            )
+            IconButton(
+                onClick = { onDelete(kuliner) },
+                modifier = Modifier.align(Alignment.TopEnd)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Hapus",
+                    tint = Color.White
+                )
+            }
+
+            IconButton(
+                onClick = { onEdit(kuliner) },
+                modifier = Modifier.align(Alignment.BottomEnd)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = "Edit",
+                    tint = Color.White
+                )
+            }
         }
     }
 }

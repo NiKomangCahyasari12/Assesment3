@@ -42,7 +42,7 @@ interface KulinerApiService {
 
     @GET("kuliner?select=*")
     suspend fun getKuliner(
-        @Query("user_email") userEmail: String
+        @Query("or") filter: String
     ): List<Kuliner>
 
     @Headers("Prefer:return=representation")
