@@ -89,6 +89,9 @@ fun MainScreen() {
     val dataStore = UserDataStore(context)
     val user by dataStore.userFlow.collectAsState(User())
 
+    val viewModel: MainViewModel = viewModel()
+    val errorMessage by viewModel.errorMessage
+
     var showDialog by remember { mutableStateOf(false) }
     var showKulinerDialog by remember { mutableStateOf(false) }
 
@@ -164,7 +167,7 @@ fun MainScreen() {
             }
         }
     ) { innerPadding ->
-        ScreenContent(Modifier.padding(innerPadding))
+        ScreenContent(viewModel = viewModel, modifier = Modifier.padding(innerPadding))
 
         if (showDialog) {
             ProfilDialog(
@@ -179,7 +182,14 @@ fun MainScreen() {
             KulinerDialog(
                 bitmap = bitmap,
                 onDismissRequest = { showKulinerDialog = false }) { namaMakanan, asalDaerah ->
-                Log.d("TAMBAH", "$namaMakanan dari $asalDaerah ditambahkan")
+                bitmap?.let {
+                    viewModel.saveData(
+                        nama = namaMakanan,
+                        daerah = asalDaerah,
+                        bitmap = it,
+                        email = user.email
+                    )
+                }
                 showKulinerDialog = false
             }
         }
@@ -187,9 +197,7 @@ fun MainScreen() {
 }
 
 @Composable
-fun ScreenContent(modifier: Modifier = Modifier) {
-
-    val viewModel: MainViewModel = viewModel()
+fun ScreenContent(viewModel: MainViewModel, modifier: Modifier = Modifier) {
 
     val data by viewModel.data
     val status by viewModel.status.collectAsState()

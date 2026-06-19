@@ -3,10 +3,18 @@ package com.nikomangcahyasari0057.assesment3.network
 import com.nikomangcahyasari0057.assesment3.model.Kuliner
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Headers
+import retrofit2.http.Multipart
+import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Part
+import retrofit2.http.Path
 
 private const val BASE_URL =
     "https://vskutsrdarykwnopmgqr.supabase.co/rest/v1/"
@@ -31,6 +39,20 @@ interface KulinerApiService {
 
     @GET("kuliner?select=*")
     suspend fun getKuliner(): List<Kuliner>
+
+    @Headers("Prefer:return=representation")
+    @POST("kuliner")
+    suspend fun postKuliner(
+        @Body kuliner: Kuliner
+    ): List<Kuliner>
+
+
+    @Multipart
+    @PUT("/storage/v1/object/kuliner/{filename}")
+    suspend fun uploadImage(
+        @Path("filename") filename: String,
+        @Part image: MultipartBody.Part
+    )
 }
 
 object KulinerApi {
