@@ -11,4 +11,7 @@
     <string name="asal_daerah">Asal daerah</string>
     <string name="batal">Batal</string>
     <string name="simpan">Simpan</string>
+    <string name="hapus">Hapus</string>
+    <string name="konfirmasi_hapus">Yakin ingin menghapus kuliner ini?</string>
+    <string name="judul_hapus">Hapus Kuliner</string>
 </resources>

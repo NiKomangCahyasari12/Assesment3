@@ -24,6 +24,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,6 +35,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -204,6 +207,10 @@ fun ScreenContent(viewModel: MainViewModel, userId: String, modifier: Modifier =
     val data by viewModel.data
     val status by viewModel.status.collectAsState()
 
+    var kulinerToDelete by remember {
+        mutableStateOf<Kuliner?>(null)
+    }
+
     LaunchedEffect(userId) {
         viewModel.retrieveData(userId)
     }
@@ -233,10 +240,13 @@ fun ScreenContent(viewModel: MainViewModel, userId: String, modifier: Modifier =
                 )
             ) {
 
-                items(data) {
+                items(data) { kuliner ->
 
                     ListItem(
-                        kuliner = it
+                        kuliner = kuliner,
+                        onDelete = {
+                            kulinerToDelete = it
+                        }
                     )
                 }
             }
@@ -274,10 +284,74 @@ fun ScreenContent(viewModel: MainViewModel, userId: String, modifier: Modifier =
             }
         }
     }
+
+    kulinerToDelete?.let { kuliner ->
+
+        AlertDialog(
+            onDismissRequest = {
+                kulinerToDelete = null
+            },
+
+            title = {
+                Text(
+                    stringResource(
+                        R.string.judul_hapus
+                    )
+                )
+            },
+
+            text = {
+                Text(
+                    stringResource(
+                        R.string.konfirmasi_hapus,
+                        kuliner.nama_makanan
+                    )
+                )
+            },
+
+            confirmButton = {
+
+                TextButton(
+                    onClick = {
+
+                        viewModel.deleteData(
+                            userId,
+                            kuliner
+                        )
+
+                        kulinerToDelete = null
+                    }
+                ) {
+
+                    Text(
+                        stringResource(
+                            R.string.hapus
+                        )
+                    )
+                }
+            },
+
+            dismissButton = {
+
+                TextButton(
+                    onClick = {
+                        kulinerToDelete = null
+                    }
+                ) {
+
+                    Text(
+                        stringResource(
+                            R.string.batal
+                        )
+                    )
+                }
+            }
+        )
+    }
 }
 
 @Composable
-fun ListItem(kuliner: Kuliner) {
+fun ListItem(kuliner: Kuliner, onDelete: (Kuliner) -> Unit) {
 
     Box(
         modifier = Modifier
@@ -336,6 +410,21 @@ fun ListItem(kuliner: Kuliner) {
                 fontStyle = FontStyle.Italic,
                 fontSize = 14.sp,
                 color = Color.White
+            )
+        }
+
+        IconButton(
+            onClick = {
+                onDelete(kuliner)
+            },
+            modifier = Modifier.align(
+                Alignment.BottomEnd
+            )
+        ) {
+            Icon(
+                imageVector = Icons.Default.Delete,
+                contentDescription = "Hapus",
+                tint = Color.White
             )
         }
     }

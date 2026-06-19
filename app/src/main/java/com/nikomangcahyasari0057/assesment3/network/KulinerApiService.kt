@@ -8,6 +8,7 @@ import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Headers
 import retrofit2.http.Multipart
@@ -49,6 +50,10 @@ interface KulinerApiService {
         @Body kuliner: Kuliner
     ): List<Kuliner>
 
+    @DELETE("kuliner")
+    suspend fun deleteKuliner(
+        @Query("id") id: String
+    )
 
     @Multipart
     @PUT("/storage/v1/object/kuliner/{filename}")

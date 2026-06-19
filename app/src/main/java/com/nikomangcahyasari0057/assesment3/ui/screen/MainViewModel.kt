@@ -131,7 +131,33 @@ class MainViewModel : ViewModel() {
             }
         }
     }
-    fun clearMessage() {
-        errorMessage.value = null
+
+    fun deleteData(
+        userId: String,
+        kuliner: Kuliner
+    ) {
+
+        viewModelScope.launch(Dispatchers.IO) {
+
+            try {
+
+                KulinerApi.service.deleteKuliner(
+                    "eq.${kuliner.id}"
+                )
+
+                retrieveData(userId)
+
+            } catch (e: Exception) {
+
+                Log.e(
+                    "DELETE",
+                    "Failure",
+                    e
+                )
+
+                errorMessage.value =
+                    e.message ?: "Gagal menghapus data"
+            }
+        }
     }
 }
