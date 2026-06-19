@@ -27,16 +27,18 @@ import com.nikomangcahyasari0057.assesment3.ui.theme.Assesment3Theme
 @Composable
 fun KulinerDialog(
     bitmap: Bitmap?,
+    initialNama: String = "",
+    initialDaerah: String = "",
     onDismissRequest: () -> Unit,
     onConfirmation: (String, String) -> Unit
 ) {
 
-    var namaMakanan by remember {
-        mutableStateOf("")
+    var namaMakanan by remember(initialNama) {
+        mutableStateOf(initialNama)
     }
 
-    var asalDaerah by remember {
-        mutableStateOf("")
+    var asalDaerah by remember(initialDaerah) {
+        mutableStateOf(initialDaerah)
     }
 
     Dialog(

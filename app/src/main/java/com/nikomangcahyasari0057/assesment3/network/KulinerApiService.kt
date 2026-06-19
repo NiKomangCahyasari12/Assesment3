@@ -12,6 +12,7 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Headers
 import retrofit2.http.Multipart
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Part
@@ -47,6 +48,15 @@ interface KulinerApiService {
     @Headers("Prefer:return=representation")
     @POST("kuliner")
     suspend fun postKuliner(
+        @Body kuliner: Kuliner
+    ): List<Kuliner>
+
+    @Headers(
+        "Prefer:return=representation"
+    )
+    @PATCH("kuliner")
+    suspend fun updateKuliner(
+        @Query("id") id: String,
         @Body kuliner: Kuliner
     ): List<Kuliner>
 

@@ -160,4 +160,41 @@ class MainViewModel : ViewModel() {
             }
         }
     }
+
+    fun updateData(
+        userId: String,
+        kuliner: Kuliner,
+        nama: String,
+        daerah: String
+    ) {
+
+        viewModelScope.launch(Dispatchers.IO) {
+
+            try {
+
+                val updatedKuliner = kuliner.copy(
+                    nama_makanan = nama,
+                    asal_daerah = daerah
+                )
+
+                KulinerApi.service.updateKuliner(
+                    "eq.${kuliner.id}",
+                    updatedKuliner
+                )
+
+                retrieveData(userId)
+
+            } catch (e: Exception) {
+
+                Log.e(
+                    "UPDATE",
+                    "Failure",
+                    e
+                )
+
+                errorMessage.value =
+                    e.message ?: "Gagal mengubah data"
+            }
+        }
+    }
 }

@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -85,6 +86,7 @@ import com.nikomangcahyasari0057.assesment3.ui.theme.Assesment3Theme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -211,6 +213,10 @@ fun ScreenContent(viewModel: MainViewModel, userId: String, modifier: Modifier =
         mutableStateOf<Kuliner?>(null)
     }
 
+    var kulinerToEdit by remember {
+        mutableStateOf<Kuliner?>(null)
+    }
+
     LaunchedEffect(userId) {
         viewModel.retrieveData(userId)
     }
@@ -246,6 +252,9 @@ fun ScreenContent(viewModel: MainViewModel, userId: String, modifier: Modifier =
                         kuliner = kuliner,
                         onDelete = {
                             kulinerToDelete = it
+                        },
+                        onEdit = {
+                            kulinerToEdit = it
                         }
                     )
                 }
@@ -348,10 +357,35 @@ fun ScreenContent(viewModel: MainViewModel, userId: String, modifier: Modifier =
             }
         )
     }
+
+    kulinerToEdit?.let { kuliner ->
+
+        KulinerDialog(
+            bitmap = null,
+            initialNama = kuliner.nama_makanan,
+            initialDaerah = kuliner.asal_daerah,
+
+            onDismissRequest = {
+                kulinerToEdit = null
+            },
+
+            onConfirmation = { nama, daerah ->
+
+                viewModel.updateData(
+                    userId,
+                    kuliner,
+                    nama,
+                    daerah
+                )
+
+                kulinerToEdit = null
+            }
+        )
+    }
 }
 
 @Composable
-fun ListItem(kuliner: Kuliner, onDelete: (Kuliner) -> Unit) {
+fun ListItem(kuliner: Kuliner, onDelete: (Kuliner) -> Unit, onEdit: (Kuliner) -> Unit) {
 
     Box(
         modifier = Modifier
@@ -396,7 +430,10 @@ fun ListItem(kuliner: Kuliner, onDelete: (Kuliner) -> Unit) {
                         alpha = 0.5f
                     )
                 )
-                .padding(4.dp)
+                .padding(
+                    horizontal = 12.dp,
+                    vertical = 6.dp
+                )
         ) {
 
             Text(
@@ -414,16 +451,23 @@ fun ListItem(kuliner: Kuliner, onDelete: (Kuliner) -> Unit) {
         }
 
         IconButton(
-            onClick = {
-                onDelete(kuliner)
-            },
-            modifier = Modifier.align(
-                Alignment.BottomEnd
-            )
+            onClick = { onDelete(kuliner) },
+            modifier = Modifier.align(Alignment.TopEnd)
         ) {
             Icon(
                 imageVector = Icons.Default.Delete,
                 contentDescription = "Hapus",
+                tint = Color.White
+            )
+        }
+
+        IconButton(
+            onClick = { onEdit(kuliner) },
+            modifier = Modifier.align(Alignment.BottomEnd)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Edit,
+                contentDescription = "Edit",
                 tint = Color.White
             )
         }
